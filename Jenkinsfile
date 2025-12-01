@@ -10,22 +10,23 @@ pipeline {
 
         stage('Daksh - Build Docker Image') {
             steps {
-                sh "docker build -t ${IMAGE_NAME}:latest ."
+                bat "docker build -t ${IMAGE_NAME}:latest ."
             }
         }
 
         stage('Daksh - Login to Dockerhub') {
             steps {
                 withCredentials([string(credentialsId: 'dockerhub-pass', variable: 'DOCKERHUB_PASS')]) {
-                    sh "echo $DOCKERHUB_PASS | docker login -u ${DOCKERHUB_USER} --password-stdin"
+                    bat "echo %DOCKERHUB_PASS% | docker login -u ${DOCKERHUB_USER} --password-stdin"
                 }
             }
         }
 
         stage('Daksh - Push image to Dockerhub') {
             steps {
-                sh "docker push ${IMAGE_NAME}:latest"
+                bat "docker push ${IMAGE_NAME}:latest"
             }
         }
     }
 }
+
